@@ -1,0 +1,1073 @@
+\documentclass[10pt,landscape]{extarticle}
+\usepackage[a4paper,margin=0.35in,includefoot]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{tikz}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1pt}
+\setlength{\columnsep}{0.18in}
+\setlength{\multicolsep}{2pt plus 1pt minus 1pt}
+\setlist[itemize]{leftmargin=*,nosep,topsep=1pt,itemsep=0pt}
+\setlist[enumerate]{leftmargin=*,nosep,topsep=1pt,itemsep=0pt}
+\renewcommand{\arraystretch}{1.05}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\scriptsize Elementary Number Theory Cheat Sheet}
+\rhead{\scriptsize Page \thepage/6}
+\cfoot{}
+\titleformat{\section}{\bfseries\large}{}{0pt}{}
+\titleformat{\subsection}{\bfseries\color{blue!50!black}\normalsize}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2pt}{2pt}
+\titlespacing*{\subsection}{0pt}{3pt}{1pt}
+
+\newcommand{\topic}[1]{\vspace{2pt}\noindent\textbf{\color{blue!60!black}#1}\par\vspace{1pt}\hrule\vspace{2pt}}
+\newcommand{\method}[1]{\textbf{Method:} #1}
+\newcommand{\warn}[1]{\textbf{Watch:} #1}
+\newcommand{\see}[1]{\textbf{When you see:} #1}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Norm}{\operatorname{N}}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\pagebreakcheat}{\end{multicols}\newpage\begin{multicols}{3}\scriptsize}
+
+\begin{document}
+\scriptsize
+\begin{center}
+{\Large \textbf{Math 261 Number Theory - Exam Cheat Sheet}}
+\end{center}
+\vspace{-5pt}
+
+\begin{multicols}{3}
+\topic{1. Divisibility, GCD, Euclidean Algorithm}
+\textbf{Basic facts.}
+\begin{itemize}
+\item $a\mid b \iff b=ak$ for some $k\in\Z$.
+\item $\gcd(a,b)=d$ means $d\mid a,d\mid b$ and any common divisor divides $d$.
+\item Bezout: $\gcd(a,b)=d \iff \exists x,y\in\Z: ax+by=d$.
+\item Euclid: $\gcd(a,b)=\gcd(b,a-qb)$.
+\end{itemize}
+
+\textbf{Extended Euclid update template.}
+If
+\[
+r_{j-2}=q_j r_{j-1}+r_j,
+\]
+then
+\[
+r_j=r_{j-2}-q_jr_{j-1}.
+\]
+If $r_{j-2}=s_{j-2}a+t_{j-2}b$ and $r_{j-1}=s_{j-1}a+t_{j-1}b$, then
+\[
+s_j=s_{j-2}-q_js_{j-1},\qquad t_j=t_{j-2}-q_jt_{j-1}.
+\]
+Start:
+\[
+r_0=a=1a+0b,\qquad r_1=b=0a+1b.
+\]
+Stop when $r_k=d$ and $r_{k+1}=0$.
+
+\textbf{Back-substitution reminder.}
+If first step gives $r=a-qb$, do not restart. Continue dividing $b$ by $r$, then express every new remainder using old expressions.
+
+\topic{Linear Congruences}
+Solve
+\[
+ax\equiv b\pmod m.
+\]
+Let $d=\gcd(a,m)$.
+\begin{itemize}
+\item Solvable iff $d\mid b$.
+\item If not, no solutions.
+\item If yes, divide by $d$:
+\[
+(a/d)x\equiv b/d\pmod{m/d}.
+\]
+\item Now $a/d$ is invertible mod $m/d$.
+\item There are $d$ solutions mod $m$.
+\end{itemize}
+
+\textbf{Inverse.} $a^{-1}\pmod m$ exists iff $\gcd(a,m)=1$. Use Euclid:
+\[
+as+mt=1\Rightarrow as\equiv1\pmod m.
+\]
+So $a^{-1}\equiv s\pmod m$.
+
+% \textbf{Common trap.} If modulus is $263$, do not accidentally use $269$. Re-check copied numbers.
+
+\topic{Chinese Remainder Theorem (CRT)}
+If $\gcd(m,n)=1$, then
+\[
+x\equiv a\pmod m,
+\qquad x\equiv b\pmod n
+\]
+has a unique solution mod $mn$.
+
+\textbf{Construction.}
+Set $x=a+mk$. Then
+\[
+a+mk\equiv b\pmod n\Rightarrow mk\equiv b-a\pmod n.
+\]
+Invert $m$ mod $n$ to get $k$.
+
+\textbf{Splitting composite modulus.}
+If $m=uv$ and $\gcd(u,v)=1$, then
+\[
+x\equiv a\pmod m \iff x\equiv a\pmod u,\quad x\equiv a\pmod v.
+\]
+Example: $261=9\cdot29$ so $x\equiv1\pmod{261}$ is same as $x\equiv1\pmod9$ and $x\equiv1\pmod{29}$.
+
+\topic{Divisibility Tests via Modular Algebra}
+If decimal $N$ has last digit $b$ and remaining number $n$, then
+\[
+N=10n+b.
+\]
+To test divisibility by $7$:
+\[
+N\equiv 10n+b\equiv 3n+b\pmod7.
+\]
+Since $5\cdot3\equiv1\pmod7$,
+\[
+3n+b\equiv0\iff n+5b\equiv0\iff n-2b\equiv0\pmod7.
+\]
+
+\topic{GCD Proof Templates}
+\textbf{Show $\gcd(a^2,b^2)=1$ from $\gcd(a,b)=1$.}
+If a prime $p\mid a^2$ then $p\mid a$. If $p\mid a^2$ and $p\mid b^2$, then $p\mid a,b$, contradiction.
+
+\textbf{Using Bezout instead.}
+If $ax+by=1$, then square/modify carefully. Usually prime divisor proof is cleaner.
+
+\textbf{$p$-adic gcd style.}
+If $\gcd(a,p^r)=p^s$, then $v_p(a)=s$ if $s<r$; if $s=r$, then $v_p(a)\ge r$.
+
+\topic{One-Step Lifting Mod $m$ to Mod $m^2$}
+Given $ab\equiv1\pmod m$, find $a'\equiv a\pmod m$ with $a'b\equiv1\pmod{m^2}$.
+
+Use
+\[
+a'=a+km.
+\]
+Then
+\[
+a'b=ab+kmb.
+\]
+Since $ab=1+rm$,
+\[
+a'b=1+m(r+kb).
+\]
+Need $m^2\mid m(r+kb)$, i.e.
+\[
+r+kb\equiv0\pmod m.
+\]
+Because $ab\equiv1\pmod m$, $b$ is invertible mod $m$ (with inverse $a$), so solve for $k$.
+
+\topic{Proof by Contradiction With Congruences}
+Use contradiction when statement says ``not divisible'' or ``no solution.''
+Example:
+\begin{enumerate}
+\item Assume divisor exists: $p\mid c^2+1$.
+\item Then $c^2\equiv-1\pmod p$.
+\item Show $-1$ cannot be a square mod $p$.
+\item Contradiction.
+\end{enumerate}
+Do not expand $c=1+a$ unless the problem is about size/induction. Work mod $p$ directly.
+
+\pagebreakcheat
+
+\topic{2. Quadratic Residues and Legendre Symbols}
+For odd prime $p$ and integer $a$:
+\[
+\leg ap=\begin{cases}
+0,&p\mid a,\\
+1,&a\not\equiv0\text{ and }x^2\equiv a\pmod p\text{ solvable},\\
+-1,&x^2\equiv a\pmod p\text{ not solvable}.
+\end{cases}
+\]
+\textbf{In $x^2\equiv a\pmod p$, the top of the symbol is exactly that $a$.}
+Example: $x^2\equiv94\pmod{263}$ means check $\leg{94}{263}$.
+
+\topic{Euler Criterion}
+For $p\nmid a$:
+\[
+a^{(p-1)/2}\equiv\leg ap\pmod p.
+\]
+Use to prove residue/nonresidue if power is manageable.
+
+\topic{Basic Square Lists}
+For small prime $p$, list squares only up to $(p-1)/2$:
+\[
+0^2,1^2,\ldots,\left(\frac{p-1}{2}\right)^2\pmod p.
+\]
+Reason: $(p-r)^2\equiv r^2\pmod p$.
+
+Example mod $11$:
+\[
+0,1,4,9,5,3.
+\]
+So $10\equiv-1$ is not a square mod $11$.
+
+\topic{Multiplicativity}
+\[
+\leg{ab}{p}=\leg ap\leg bp.
+\]
+Factor the numerator:
+\[
+\leg{94}{263}=\leg2{263}\leg{47}{263}.
+\]
+
+\topic{First complement}
+\[
+\leg{-1}{p}=(-1)^{(p-1)/2}=\begin{cases}
+1,&p\equiv1\pmod4,\\
+-1,&p\equiv3\pmod4.
+\end{cases}
+\]
+Thus $x^2\equiv-1\pmod p$ solvable iff $p\equiv1\pmod4$.
+
+\topic{Second complement}
+\[
+\leg2p=(-1)^{(p^2-1)/8}=\begin{cases}
+1,&p\equiv1,7\pmod8,\\
+-1,&p\equiv3,5\pmod8.
+\end{cases}
+\]
+
+\topic{Quadratic Reciprocity}
+For odd primes $p,q$:
+\[
+\leg pq\leg qp=(-1)^{\frac{p-1}{2}\frac{q-1}{2}}.
+\]
+So
+\[
+\leg pq=\leg qp
+\]
+unless both $p\equiv q\equiv3\pmod4$, in which case
+\[
+\leg pq=-\leg qp.
+\]
+
+\textbf{Steps to compute $\leg ap$.}
+\begin{enumerate}
+\item Reduce $a\pmod p$.
+\item Factor $a$ into primes/signs.
+\item Use multiplicativity.
+\item Use special rules for $-1,2$.
+\item Use reciprocity to flip odd primes.
+\item Reduce the new top modulo the new bottom.
+\item Repeat until tiny.
+\end{enumerate}
+
+\textbf{Important example pattern.}
+If $47\equiv3\pmod4$ and $263\equiv3\pmod4$, then
+\[
+\leg{47}{263}=-\leg{263}{47}=-\leg{28}{47}.
+\]
+Then factor $28=4\cdot7$, and $\leg4{47}=1$.
+
+\topic{Composite Moduli and CRT for Quadratic Congruences}
+For $m=uv$ with $\gcd(u,v)=1$:
+\[
+x^2\equiv a\pmod m
+\]
+is solvable iff both
+\[
+x^2\equiv a\pmod u,
+\qquad
+x^2\equiv a\pmod v
+\]
+are solvable.
+
+Example pattern:
+\[
+x^2\equiv15\pmod{55},\qquad55=5\cdot11.
+\]
+Split:
+\[
+x^2\equiv15\equiv0\pmod5,
+\quad
+x^2\equiv15\equiv4\pmod{11}.
+\]
+Both solvable, so CRT combines solutions.
+
+\textbf{Why CRT combines it.}
+If one solution satisfies $x\equiv r\pmod5$ and another condition is $x\equiv s\pmod{11}$, CRT gives exactly one $x\pmod{55}$ satisfying both. Then automatically $x^2\equiv15\pmod5$ and $\pmod{11}$, hence $\pmod{55}$.
+
+\topic{Jacobi Symbol}
+For odd $n=\prod p_i^{e_i}$:
+\[
+\leg an_J=\prod_i\leg{a}{p_i}^{e_i}.
+\]
+Notation often still written $\left(\frac an\right)$.
+
+\textbf{Warning.} For composite $n$, $\left(\frac an\right)=1$ does not guarantee $x^2\equiv a\pmod n$ solvable. Must check prime-power/CRT conditions.
+
+\topic{Dependence on Congruence Classes}
+Legendre symbols like $\leg{7}{p}$ usually depend on $p\pmod{28}$, not merely $p\pmod7$, because reciprocity introduces mod $4$ information.
+
+Jacobi example:
+\[
+\leg{77}{p}=\leg7p\leg{11}{p}.
+\]
+If $p\equiv q\pmod{77}$ alone may not control signs from reciprocity unless parity/mod $4$ is handled by the expression. If problem states mod $77$, use multiplicativity plus reciprocity carefully to show the total sign agrees.
+
+\topic{Gauss Lemma}
+For odd prime $p$ and $p\nmid a$, consider
+\[
+a,2a,3a,\ldots,\frac{p-1}{2}a \pmod p.
+\]
+Reduce each to least absolute residue in $(-p/2,p/2)$. Let $n$ be the number of negative residues. Then
+\[
+\leg ap=(-1)^n.
+\]
+Good for small computations like $\leg3{11}$ or $\leg{-3}{23}$.
+
+\pagebreakcheat
+
+\topic{3. Sums of Two Squares}
+\textbf{Theorem.} A positive integer $n$ is a sum of two squares iff every prime $p\equiv3\pmod4$ appears with even exponent in the prime factorization of $n$.
+
+\[
+n=a^2+b^2 \iff \forall p\equiv3\pmod4,\ v_p(n)\text{ even}.
+\]
+
+\textbf{Prime case.}
+For odd prime $p$:
+\[
+p=a^2+b^2 \iff p\equiv1\pmod4.
+\]
+Also $2=1^2+1^2$.
+
+\topic{Divisors of $c^2+1$ Are Sums of Two Squares}
+If $n\mid c^2+1$, then every prime $p\mid n$ also divides $c^2+1$.
+
+For odd $p\mid c^2+1$:
+\[
+c^2\equiv-1\pmod p.
+\]
+Thus $-1$ is a quadratic residue mod $p$, so $p\equiv1\pmod4$.
+
+Therefore no prime $p\equiv3\pmod4$ divides $n$ at all. Its exponent is $0$, which is even. By the two-square theorem, $n$ is a sum of two squares.
+
+\textbf{Immediate connection that is easy to miss:}
+\[
+n\mid c^2+1\quad\text{and}\quad p\mid n\quad\Rightarrow\quad p\mid c^2+1.
+\]
+
+\topic{Gaussian Integers $\Z[i]$}
+\[
+\Z[i]=\{a+bi:a,b\in\Z\}.
+\]
+\textbf{Operations:}
+\[
+(a+bi)(c+di)=(ac-bd)+(ad+bc)i.
+\]
+\textbf{Conjugate:} $\overline{a+bi}=a-bi$.
+
+\textbf{Norm:}
+\[
+\Norm(a+bi)=(a+bi)(a-bi)=a^2+b^2.
+\]
+\[
+\Norm(\alpha\beta)=\Norm(\alpha)\Norm(\beta).
+\]
+
+\textbf{Units:}
+\[
+\Norm(u)=1\iff u\in\{\pm1,\pm i\}.
+\]
+
+\topic{Gaussian Prime Rules}
+For rational prime $p$:
+\begin{itemize}
+\item $2=(1+i)(1-i)=-i(1+i)^2$ ramifies.
+\item If $p\equiv1\pmod4$, then $p=a^2+b^2$ and
+\[
+p=(a+bi)(a-bi)
+\]
+splits.
+\item If $p\equiv3\pmod4$, then $p$ remains irreducible in $\Z[i]$.
+\end{itemize}
+
+\textbf{If $\Norm(\alpha)$ is an ordinary prime, then $\alpha$ is irreducible.}
+Reason: $\alpha=\beta\gamma$ gives $p=\Norm\beta\Norm\gamma$, so one norm is $1$, hence a unit.
+
+\topic{Factoring in $\Z[i]$}
+To factor $z=a+bi$:
+\begin{enumerate}
+\item Compute $\Norm(z)=a^2+b^2$.
+\item Factor $\Norm(z)$ in $\Z$.
+\item Each Gaussian prime factor of $z$ must have norm dividing this integer.
+\item Split each rational prime using the rules above.
+\item Choose conjugates that actually divide/multiply to $z$.
+\item Ignore unit ambiguity unless exact equality required.
+\end{enumerate}
+
+\textbf{Template.}
+If
+\[
+\Norm(100+i)=10001=73\cdot137,
+\]
+and
+\[
+73=8^2+3^2,\qquad137=11^2+4^2,
+\]
+then candidates are
+\[
+8\pm3i,\\ 11\pm4i.
+\]
+Choose the conjugates whose product gives the target, up to a unit.
+
+\topic{Counting Solutions to $a^2+b^2=n$}
+Equivalent to counting Gaussian integers $a+bi$ with $\Norm(a+bi)=n$.
+
+If
+\[
+n=\prod_{p\equiv1(4)}p^{e_p}\prod_{q\equiv3(4)}q^{f_q}\cdot2^r,
+\]
+and all $f_q$ are even, then
+\[
+r_2(n)=4\prod_{p\equiv1(4)}(e_p+1).
+\]
+This counts ordered integer pairs $(a,b)$ with signs.
+
+Alternative formula:
+\[
+r_2(n)=4(d_1(n)-d_3(n)),
+\]
+where $d_1,d_3$ count positive divisors $\equiv1,3\pmod4$.
+
+\textbf{For squarefree product of two primes $\equiv1\pmod4$:}
+\[
+2\cdot2\cdot4=16
+\]
+choices: one from each conjugate pair, times $4$ units.
+
+\topic{Four Squares and Quaternions}
+Every $n\ge1$ is a sum of four squares:
+\[
+n=a^2+b^2+c^2+d^2.
+\]
+Use trial for small primes.
+
+\textbf{Quaternion rules:}
+\[
+i^2=j^2=k^2=ijk=-1,
+\]
+\[
+ij=k,\quad jk=i,\quad ki=j,
+\]
+\[
+ji=-k,\quad kj=-i,\quad ik=-j.
+\]
+\textbf{Multiplication rule.}
+If
+\[
+q_1=a+bi+cj+dk,\quad q_2=e+fi+gj+hk,
+\]
+then
+\begin{align*}
+    q_1q_2&=(ae-bf-cg-dh) \\
+&\ +(af+be+ch-dg)i \\
+&\ +(ag-bh+ce+df)j \\
+&\ +(ah+bg-cf+de)k.
+\end{align*}
+
+For
+\[
+q=a+bi+cj+dk,
+\]
+\[
+\Norm(q)=a^2+b^2+c^2+d^2.
+\]
+Norm is multiplicative:
+\[
+\Norm(q_1q_2)=\Norm(q_1)\Norm(q_2).
+\]
+
+\textbf{Method to multiply four-square representations.}
+If
+\[
+m=\Norm(q_1),\quad n=\Norm(q_2),
+\]
+then
+\[
+mn=\Norm(q_1q_2),
+\]
+so coefficients of $q_1q_2$ give four squares.
+
+\textbf{Do not forget:} quaternion multiplication is not commutative.
+
+\pagebreakcheat
+
+\topic{4. Groups, Primitive Roots, Power Maps}
+For prime $p$:
+\[
+(\Z/p\Z)^*\text{ has }p-1\text{ elements and is cyclic.}
+\]
+So there exists a primitive root $g$ such that every nonzero residue is
+\[
+g^0,g^1,\ldots,g^{p-2}.
+\]
+
+\topic{Order of an Element}
+\[
+\ord_p(a)=\min\{k\ge1:a^k\equiv1\pmod p\}.
+\]
+Always $\ord_p(a)\mid p-1$.
+
+\textbf{Primitive root definition.}
+$g$ is primitive mod $p$ iff
+\[
+\ord_p(g)=p-1.
+\]
+Equivalently, powers of $g$ produce all nonzero residues.
+
+\topic{Powers of Generators}
+If $g$ has order $n$, then
+\[
+\ord(g^a)=\frac{n}{\gcd(n,a)}.
+\]
+Thus if $g$ is primitive mod $p$ and $\gcd(a,p-1)=1$, then
+\[
+\ord(g^a)=p-1,
+\]
+so $g^a$ is also primitive.
+
+\topic{Why GCD Controls Uniqueness}
+For linear congruence
+\[
+kx\equiv r\pmod n,
+\]
+\begin{itemize}
+\item If $\gcd(k,n)=1$, then $k$ has inverse mod $n$, so exactly one solution.
+\item If $d=\gcd(k,n)>1$, then either no solution or $d$ solutions, depending on whether $d\mid r$.
+\end{itemize}
+
+\textbf{Memory hook.} Uniqueness means ``can divide by $k$'', and division mod $n$ means $k$ is invertible, i.e. $\gcd(k,n)=1$.
+
+\topic{Solving $x^k=a$ in $(\Z/p\Z)^*$}
+Let $g$ be primitive and write
+\[
+x=g^t,
+\qquad a=g^r.
+\]
+Then
+\[
+x^k=a\iff g^{kt}=g^r\iff kt\equiv r\pmod{p-1}.
+\]
+So solve a linear congruence in exponents.
+
+\begin{itemize}
+\item Solvable iff $\gcd(k,p-1)\mid r$.
+\item If solvable, number of solutions is $\gcd(k,p-1)$.
+\item If $\gcd(k,p-1)=1$, unique solution for every $a$.
+\end{itemize}
+
+\topic{Counting $k$th Powers in a Cyclic Group}
+Let $G$ be cyclic of order $n$. The map
+\[
+\varphi:G\to G,
+\qquad x\mapsto x^k
+\]
+has image size
+\[
+\frac{n}{\gcd(k,n)}.
+\]
+Kernel size:
+\[
+\gcd(k,n).
+\]
+
+\textbf{Fast method.}
+Write $x=g^t$. Then
+\[
+x^k=g^{kt}.
+\]
+As $t$ varies mod $n$, exponents $kt$ hit exactly
+\[
+\frac{n}{\gcd(k,n)}
+\]
+different classes.
+
+\textbf{Example pattern.}
+In $(\Z/53\Z)^*$, $n=52$.
+For fourth powers:
+\[
+\#\{x^4:x\in G\}=\frac{52}{\gcd(4,52)}=13.
+\]
+Do not list all residues.
+
+\topic{Primitive Root Test}
+To show $g$ is primitive mod $p$:
+\begin{enumerate}
+\item Factor $p-1$.
+\item For each prime divisor $q\mid p-1$, check
+\[
+g^{(p-1)/q}\not\equiv1\pmod p.
+\]
+\item If all pass, $g$ has order $p-1$.
+\end{enumerate}
+
+\topic{Legendre Symbol vs Primitive Root}
+Euler criterion gives:
+\[
+a^{(p-1)/2}\equiv\leg ap\pmod p.
+\]
+If $\leg ap=1$, then
+\[
+a^{(p-1)/2}\equiv1\pmod p,
+\]
+so $a$ cannot have order $p-1$; hence not primitive.
+
+If $p-1=2q$ with $q$ prime and $a\ne\pm1$ plus $\leg ap=-1$, often this forces order $2q=p-1$, so $a$ is primitive.
+
+\topic{CRT for Power Equations Mod Composite $m$}
+If $m=uv$ and $\gcd(u,v)=1$, solve
+\[
+x^k\equiv a\pmod m
+\]
+by solving
+\[
+x^k\equiv a\pmod u,
+\qquad
+x^k\equiv a\pmod v.
+\]
+Number of solutions mod $m$ is product of numbers of solutions mod $u$ and mod $v$.
+
+\topic{RSA-Style Inverse Exponents}
+If $N=pq$, $\phi(N)=(p-1)(q-1)$. Encoding exponent $e$ is undone by $d$ satisfying
+\[
+ed\equiv1\pmod{\phi(N)}.
+\]
+Find $d=e^{-1}\pmod{\phi(N)}$ using extended Euclid.
+
+\topic{Useful Modular Exponent Shortcuts}
+\begin{itemize}
+\item Fermat: if $p\nmid a$, then $a^{p-1}\equiv1\pmod p$.
+\item Euler: if $\gcd(a,m)=1$, then $a^{\phi(m)}\equiv1\pmod m$.
+\item Reduce exponent mod group/order, not always mod modulus.
+\end{itemize}
+
+\pagebreakcheat
+
+\topic{5. Continued Fractions}
+A simple continued fraction is
+\[
+\alpha=[q_0;q_1,q_2,\ldots]
+=q_0+\cfrac1{q_1+\cfrac1{q_2+\cdots}}.
+\]
+Algorithm:
+\[
+\alpha_0=\alpha,
+\quad q_n=\lfloor \alpha_n\rfloor,
+\quad \alpha_{n+1}=\frac1{\alpha_n-q_n}.
+\]
+
+\topic{Convergents}
+The $n$th convergent is
+\[
+\frac{A_n}{B_n}=[q_0;q_1,\ldots,q_n].
+\]
+Initial values:
+\[
+A_{-2}=0,\ A_{-1}=1,
+\qquad
+B_{-2}=1,\ B_{-1}=0.
+\]
+Recurrence:
+\[
+A_n=q_nA_{n-1}+A_{n-2},
+\qquad
+B_n=q_nB_{n-1}+B_{n-2}.
+\]
+
+\textbf{First convergent.}
+If using index $0$, first is $A_0/B_0=q_0/1$. If using index $1$, first may be written $A_1/B_1=q_0/1$. Match the problem's convention.
+
+\topic{Matrix Method}
+\[
+\begin{pmatrix}q_0&1\\1&0\end{pmatrix}
+\begin{pmatrix}q_1&1\\1&0\end{pmatrix}\cdots
+\begin{pmatrix}q_n&1\\1&0\end{pmatrix}
+=\begin{pmatrix}A_n&A_{n-1}\\B_n&B_{n-1}\end{pmatrix}.
+\]
+Useful for avoiding messy nested fractions.
+
+\topic{Error Bounds}
+Basic safe bound:
+\[
+\left|\alpha-\frac{A_n}{B_n}\right|<\frac1{B_n^2}.
+\]
+Sharper common bound:
+\[
+\left|\alpha-\frac{A_n}{B_n}\right|<\frac1{B_nB_{n+1}}.
+\]
+To prove an error $<\epsilon$, find $n$ with
+\[
+B_n^2>\frac1\epsilon
+\]
+for the basic bound.
+
+\topic{Repeating Continued Fractions}
+If expression repeats, set tail equal to whole number.
+Example:
+\[
+F=1+\frac1{1+\frac1{1+\cdots}}.
+\]
+Tail is $F$, so
+\[
+F=1+\frac1F.
+\]
+Then
+\[
+F^2-F-1=0,
+\qquad F=\frac{1+\sqrt5}{2}.
+\]
+
+\topic{Quadratic Irrationality}
+A quadratic irrationality is a non-rational number satisfying a quadratic equation over $\Q$.
+Usually looks like
+\[
+\frac{a+b\sqrt d}{c},\qquad d\text{ not a square}.
+\]
+Examples:
+\[
+\sqrt{14},\quad 3+\\sqrt{12},\quad \frac{1+\sqrt5}{2}.
+\]
+Continued fractions of quadratic irrationals are eventually periodic, and eventually periodic continued fractions give quadratic irrationalities.
+
+\topic{Continued Fraction of $\sqrt N$}
+For nonsquare $N$:
+\[
+a_0=\lfloor\sqrt N\rfloor,
+\]
+then use standard recurrence:
+\[
+m_0=0,\quad d_0=1,\quad a_0=\lfloor\sqrt N\rfloor,
+\]
+\[
+m_{n+1}=d_na_n-m_n,
+\]
+\[
+d_{n+1}=\frac{N-m_{n+1}^2}{d_n},
+\]
+\[
+a_{n+1}=\left\lfloor\frac{a_0+m_{n+1}}{d_{n+1}}\right\rfloor.
+\]
+Stop when pattern repeats. Usually for $\sqrt N$ it ends when $a=2a_0$.
+
+\topic{Quadratic Irrational $r+\sqrt N$}
+Keep as given if problem says so.
+Example:
+\[
+\alpha=3+\sqrt{12}.
+\]
+Do not simplify if told not to: using $\sqrt{12}$ may make recurrence expressions cleaner.
+
+Manual algorithm still works:
+\[
+q_0=\lfloor\alpha\rfloor,
+\quad \alpha_1=\frac1{\alpha-q_0}.
+\]
+Rationalize to return to form
+\[
+a+b\sqrt N
+\]
+or
+\[
+\frac{a+b\sqrt N}{c}.
+\]
+
+\topic{Fast Decimals}
+After getting convergents as fractions, decimals are just division:
+\[
+\frac{A_n}{B_n}\approx\text{calculator value}.
+\]
+Do not round too early if comparing errors.
+
+\topic{Pell Link}
+Continued fractions of $\sqrt N$ help solve
+\[
+x^2-Ny^2=1.
+\]
+Often the fundamental unit comes from a convergent of $\sqrt N$:
+\[
+x+y\sqrt N.
+\]
+For small $N$, trial is faster; for large $N$, continued fractions are systematic.
+
+\topic{Common Continued Fraction Mistakes}
+\begin{itemize}
+\item Forgetting first convergent is floor over $1$.
+\item Mixing index conventions.
+\item Using decimal approximations to find exact periodic CF; use algebra/rationalization.
+\item Applying error theorem to wrong $B_n$.
+\item For repeating $F$, tail equals $F$, not $F-1$ unless you define it that way.
+\end{itemize}
+
+\pagebreakcheat
+
+\topic{6. Pell Equations and Quadratic Rings}
+For nonsquare $N\ge2$:
+\[
+\Z[\sqrt N]=\{a+b\sqrt N:a,b\in\Z\}.
+\]
+Multiplication:
+\[
+(a+b\sqrt N)(c+d\sqrt N)=(ac+Nbd)+(ad+bc)\sqrt N.
+\]
+Norm:
+\[
+\Norm(a+b\sqrt N)=a^2-Nb^2.
+\]
+Multiplicative:
+\[
+\Norm(\alpha\beta)=\Norm(\alpha)\Norm(\beta).
+\]
+
+\topic{Units}
+A unit is an element with inverse in the ring. In this setting, if
+\[
+\Norm(u)=\pm1,
+\]
+then $u$ is a unit.
+
+If
+\[
+u=a+b\sqrt N,
+\]
+then
+\[
+u^{-1}=\frac{a-b\sqrt N}{a^2-Nb^2}.
+\]
+So if norm is $1$:
+\[
+u^{-1}=a-b\sqrt N.
+\]
+If norm is $-1$:
+\[
+u^{-1}=-(a-b\sqrt N).
+\]
+
+\topic{Pell Equation}
+\[
+x^2-Ny^2=1
+\]
+is equivalent to
+\[
+\Norm(x+y\sqrt N)=1.
+\]
+A positive nontrivial solution gives a unit of norm $1$.
+
+\textbf{General Pell-type equation:}
+\[
+x^2-Ny^2=k
+\]
+is
+\[
+\Norm(x+y\sqrt N)=k.
+\]
+
+\topic{Generating New Solutions}
+If
+\[
+\Norm(\alpha)=k,
+\qquad \Norm(u)=1,
+\]
+then
+\[
+\Norm(\alpha u^\ell)=k
+\]
+for all $\ell\ge0$.
+
+So one solution plus one norm-$1$ unit gives infinitely many solutions.
+
+\textbf{Template.}
+If $(x_0,y_0)$ solves $x^2-Ny^2=k$, set
+\[
+\alpha=x_0+y_0\sqrt N.
+\]
+If $u=a+b\sqrt N$ is a unit with norm $1$, compute
+\[
+\alpha u=(x_1+y_1\sqrt N).
+\]
+Then $(x_1,y_1)$ is another solution.
+
+\topic{Finding a Unit by Trial}
+Need $a^2-Nb^2=1$ for norm $1$.
+Try small $b$:
+\[
+b=1,2,3,\ldots
+\]
+and check whether
+\[
+a^2=Nb^2+1
+\]
+is a square.
+
+For norm $-1$ unit, check
+\[
+a^2=Nb^2-1.
+\]
+
+\textbf{Example pattern.}
+For $N=7$, norm $1$:
+\[
+b=1:a^2=8\text{ no},\quad b=2:a^2=29\text{ no},\quad b=3:a^2=64\text{ yes}.
+\]
+So
+\[
+8+3\sqrt7
+\]
+is a norm-$1$ unit.
+
+\topic{Fundamental Unit}
+The fundamental unit is the smallest positive unit $>1$ that generates all positive norm-$1$ units by powers, depending on the ring convention.
+
+In exam calculations, often enough:
+\begin{itemize}
+\item find a small nontrivial unit,
+\item call/check it fundamental if obviously smallest,
+\item use powers to generate requested solutions.
+\end{itemize}
+
+\topic{Norm Sign in Products}
+If $\Norm(u)=-1$, multiplying by $u$ changes $k$ to $-k$:
+\[
+\Norm(\alpha u)=\Norm(\alpha)(-1)=-k.
+\]
+Multiplying by $u^2$ keeps $k$.
+
+Useful if you need solutions to both $k$ and $-k$ equations.
+
+\topic{No-Solution by Modular Reduction}
+To show
+\[
+x^2-Ny^2=k
+\]
+has no solutions, reduce mod a small number.
+
+Example strategy mod $3$:
+\[
+x^2-3y^2\equiv x^2\pmod3.
+\]
+Squares mod $3$ are $0,1$. If $k\equiv2\pmod3$, impossible.
+
+\topic{Norm Roadmap in $\Z[\sqrt d]$: Careful}
+Like $\Z[i]$, norm helps:
+\[
+\Norm(\alpha\beta)=\Norm\alpha\Norm\beta.
+\]
+If $\Norm(\alpha)=\pm p$ prime, then $\alpha$ is irreducible by the norm argument.
+
+But unlike $\Z[i]$, general $\Z[\sqrt d]$ may not have unique factorization. Norm is a guide, not always a complete clean factorization machine.
+
+\topic{Quadratic Forms}
+A binary quadratic form:
+\[
+f(x,y)=ax^2+bxy+cy^2.
+\]
+Discriminant:
+\[
+\Delta=b^2-4ac.
+\]
+Positive definite if
+\[
+a>0,
+\qquad \Delta<0.
+\]
+
+\topic{Equivalence of Forms}
+Forms are equivalent if one is obtained by unimodular change of variables:
+\[
+\begin{pmatrix}x\\y\end{pmatrix}
+=M\begin{pmatrix}u\\v\end{pmatrix},
+\qquad M\in SL_2(\Z),\quad \det M=1.
+\]
+Equivalence preserves discriminant and represented integers.
+
+\textbf{Action:} substitute the linear change into $f$ and simplify.
+
+\topic{Reduced Positive Definite Forms}
+For $ax^2+bxy+cy^2$ with $\Delta<0$, reduced usually means
+\[
+|b|\le a\le c,
+\]
+with boundary sign conventions depending on class notes.
+
+To list reduced forms of discriminant $\Delta$:
+\begin{enumerate}
+\item Bound $a\le \sqrt{|\Delta|/3}$ roughly.
+\item Try possible $a$.
+\item Need $b^2\equiv\Delta\pmod{4a}$.
+\item Compute $c=(b^2-\Delta)/(4a)$.
+\item Check reduced inequalities.
+\end{enumerate}
+
+\topic{Representation by $x^2+2y^2$}
+For odd prime $p$:
+\[
+p=x^2+2y^2
+\]
+iff
+\[
+p\equiv1\text{ or }3\pmod8.
+\]
+Reason connects to
+\[
+\leg{-2}{p}=1.
+\]
+
+\textbf{Discriminant.}
+For $x^2+2y^2$:
+\[
+a=1,b=0,c=2,
+\qquad \Delta=-8.
+\]
+
+\topic{High-Yield Proof Patterns}
+\textbf{Show no solution to $x^2\equiv a\pmod p$:}
+compute $\leg ap=-1$.
+
+\textbf{Show composite congruence solvable:}
+split by CRT, solve/check each prime modulus, recombine only if actual $x$ requested.
+
+\textbf{Show number is sum of two squares:}
+factor it; show all $3\pmod4$ primes have even exponent.
+
+\textbf{Show divisor of $c^2+1$ is sum of two squares:}
+prime divisor $p\mid n\Rightarrow p\mid c^2+1\Rightarrow c^2\equiv-1\pmod p\Rightarrow p=2$ or $p\equiv1\pmod4$.
+
+\textbf{Generate Pell solutions:}
+one solution $\alpha$, one unit $u$ with norm $1$, then $\alpha,\alpha u,\alpha u^2,\ldots$.
+
+\textbf{Count $k$th powers:}
+cyclic group order $n$, answer $n/\gcd(k,n)$.
+
+\textbf{Gaussian factorization:}
+compute norm, factor norm in $\Z$, split primes $1\pmod4$, choose conjugates.
+
+\topic{Common Mistakes}
+\begin{itemize}
+\item Confusing ordinary factorization with Gaussian factorization.
+\item Forgetting units $\pm1,\pm i$ when counting norms in $\Z[i]$.
+\item Treating Jacobi $=1$ as proof of solvability for composite moduli.
+\item Applying primitive root methods to non-cyclic group without CRT.
+\item Multiplying by norm $-1$ unit when you need to preserve $k$.
+\item Forgetting $x,y>0$ versus $x,y\ge0$ restrictions in Pell-type answers.
+\item In continued fractions, using decimal approximations instead of exact surds.
+\item Losing a minus sign in quadratic reciprocity when both primes are $3\pmod4$.
+\end{itemize}
+
+\end{multicols}
+\end{document}
